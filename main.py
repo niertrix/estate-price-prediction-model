@@ -1,3 +1,4 @@
+# %%
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -13,11 +14,13 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 from sklearn.inspection import permutation_importance
 
+# %%
 path = kagglehub.dataset_download("hassankhaled21/egyptian-real-estate-listings")
 print("Path to dataset files:", path)
 
 df = pd.DataFrame(pd.read_csv(Path(path) / "egypt_real_estate_listings.csv"))
 
+# %%
 df = df.dropna(subset=["price"])
 df = df.dropna(subset=["location"])
 df = df.dropna(subset=["type"])
@@ -29,6 +32,7 @@ df = df.dropna(subset=["bathrooms"])
 df = df.drop_duplicates(subset="url")
 df = df.drop_duplicates(subset=["location", "type", "price", "size", "bedrooms", "bathrooms", "description"])
 
+# %%
 df["price"] = df["price"].str.replace(",", "")
 df["price"] = df["price"].astype(float)
 
@@ -80,6 +84,7 @@ for col, pattern in keywords.items():
 
 df = df.drop(["maid", "description", "size", "down_payment", "location", "url", "available_from", "size_in_sqm", "Ready", "Sea_View", "Furnished"], axis=1)
 
+# %%
 plt.figure(figsize=(20, 15))
 
 plt.subplot(2, 2, 1)
@@ -118,6 +123,7 @@ plt.ylabel("Count")
 plt.tight_layout()
 plt.show()
 
+# %%
 x = df.drop(columns=["price"]).copy()
 y = df["price"]
 
@@ -129,6 +135,7 @@ num_cols = [c for c in x.columns if c not in cat_cols]
 x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
 print("Train Rows:", x_train.shape, "| Test Rows:", x_test.shape)
 
+# %%
 def build_model(model):
     prep = ColumnTransformer([
         ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), cat_cols),
@@ -180,6 +187,7 @@ best_name = comparison.index[0]
 print(comparison.round(3))
 print("\nBest model:", best_name)
 
+# %%
 plt.figure(figsize=(16, 10))
 plt.subplot(3, 1, 1)
 pd.Series(r2_results).sort_values().plot.barh(title="Cross-Validation R²")
@@ -240,11 +248,13 @@ plt.ylabel("Predicted price")
 plt.title("Actual vs Predicted")
 plt.show()
 
+# %%
 r = permutation_importance(best_model, x_test, y_test, n_repeats=5, random_state=42, scoring="r2")
 importance = pd.Series(r.importances_mean, index=x_test.columns).sort_values()
 importance.plot.barh(title="Feature importance", figsize=(10, 5))
 plt.show()
 
+# %%
 def predict_property_price(
     model,
     property_type,

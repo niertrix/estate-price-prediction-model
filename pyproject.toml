@@ -4,13 +4,14 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "Abdulrahman Waheed", email = "abdulrahman_waheed@outlook.com" }
+    { name = "Abdulrahman Waheed", email = "abdulrahmanwaheed16@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
     "cycler>=0.12.1",
     "inquirer>=3.4.1",
     "ipykernel>=7.4.0",
+    "joblib>=1.6.0",
     "kagglehub>=1.0.3",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",

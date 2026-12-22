@@ -48,6 +48,8 @@ Finally, we make some light visualization with matplotlib to figure out the dist
 
 ![Figure 1: Data Visualization](/assets/images/figures/figure_1.png)
 
+## Building the Model
+
 ## Under Construction
 
 This README is still under construction 👷. Please await further updates.
